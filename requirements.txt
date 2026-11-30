@@ -1,0 +1,13 @@
+pandas
+numpy
+scikit-learn==1.7.0
+matplotlib
+seaborn
+opencv-python
+nltk
+joblib
+streamlit
+Pillow
+scipy
+notebook
+
