@@ -1,3 +1,4 @@
+import html
 import re
 from pathlib import Path
 
@@ -35,7 +36,7 @@ def models_available(files, notebook):
 # Must be identical to clean_text in part_c_text/notebook.ipynb,
 # because the TF-IDF vectorizer was fitted on text cleaned this way.
 def clean_text(t):
-    t = str(t).lower()
+    t = html.unescape(str(t)).lower()
     t = re.sub(r"<[^>]+>", " ", t)   # HTML tags
     t = re.sub(r"[^a-z\s]", " ", t)  # punctuation and numbers
     return " ".join(w for w in t.split() if w not in ENGLISH_STOP_WORDS)

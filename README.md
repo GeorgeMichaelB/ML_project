@@ -109,14 +109,14 @@ Every tried setting of Logistic Regression reaches 100% validation accuracy, so 
 ### Part C: spam detection
 
 - **Split:** 403 duplicate messages removed, leaving 5,171; stratified split into 3,619 train / 776 validation / 776 test.
-- **Features:** TF-IDF with unigrams and bigrams, vocabulary of 4,662 terms.
-- **Chosen settings:** Logistic Regression `C=100`, `class_weight='balanced'`; Linear SVM `C=10`; Naive Bayes `alpha=0.1` (ensemble only).
+- **Features:** TF-IDF with unigrams and bigrams, vocabulary of 4,620 terms.
+- **Chosen settings:** Logistic Regression `C=100`, `class_weight=None`; Linear SVM `C=1`, `class_weight='balanced'`; Naive Bayes `alpha=0.1` (ensemble only).
 
 | Model (test set) | Accuracy | Spam F1 |
 | --- | ---: | ---: |
-| Logistic Regression | 98.32% | 0.9319 |
-| Linear SVM | 98.32% | 0.9312 |
-| Hard-voting ensemble (LR + SVM + Naive Bayes) | 98.45% | 0.9362 |
+| Logistic Regression | 98.45% | 0.9355 |
+| Linear SVM | 98.20% | 0.9271 |
+| Hard-voting ensemble (LR + SVM + Naive Bayes) | 98.58% | 0.9412 |
 
 ### Bonus: Arabic SMS
 
