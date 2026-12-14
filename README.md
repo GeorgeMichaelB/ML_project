@@ -8,6 +8,7 @@ Three machine learning problems solved end to end (numerical regression, image c
 | B | Classify fruit images into 5 classes | Fruits-360 (subset) | Logistic Regression, KNN, K-Means |
 | C | Detect SMS spam | UCI SMS Spam Collection | Logistic Regression, Linear SVM, voting ensemble |
 | D | GUI | | Streamlit |
+| Bonus | Linear Regression from scratch (in the Part A notebook) | UCI Student Performance | NumPy gradient descent |
 | Bonus | Arabic SMS classification | Translated SMS subset | Logistic Regression, Linear SVM, voting ensemble |
 
 ## Setup
@@ -89,6 +90,8 @@ All splits and models use `random_state=42`. Scalers, PCA, vectorizers and the K
 | --- | ---: | ---: | ---: |
 | Linear Regression | 1.0685 | 1.5468 | 0.8235 |
 | KNN Regressor | 1.9271 | 2.6825 | 0.4693 |
+
+**Bonus, from scratch:** Linear Regression is also implemented with NumPy only, using batch gradient descent (learning rate 0.05, 20,000 iterations). It matches scikit-learn: test MAE 1.0685, RMSE 1.5468, R² 0.8235.
 
 ### Part B: image classification
 

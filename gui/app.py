@@ -12,7 +12,6 @@ from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 
 MODELS_DIR = Path(__file__).resolve().parent.parent / "models"
 
-# Files each tab needs, as saved by the notebooks
 PART_A_FILES = ["linear_regression.pkl", "knn_regressor.pkl",
                 "scaler_part_a.pkl", "feature_names_part_a.pkl"]
 PART_B_FILES = ["part_b_images.joblib"]
@@ -25,7 +24,6 @@ def load_model(name):
 
 
 def models_available(files, notebook):
-    """Show which saved files are missing, instead of crashing."""
     missing = [f for f in files if not (MODELS_DIR / f).exists()]
     if missing:
         st.warning(f"Saved model files are missing from models/: {', '.join(missing)}. "
@@ -33,24 +31,19 @@ def models_available(files, notebook):
     return not missing
 
 
-# Must be identical to clean_text in part_c_text/notebook.ipynb,
-# because the TF-IDF vectorizer was fitted on text cleaned this way.
 def clean_text(t):
     t = html.unescape(str(t)).lower()
-    t = re.sub(r"<[^>]+>", " ", t)   # HTML tags
-    t = re.sub(r"[^a-z\s]", " ", t)  # punctuation and numbers
+    t = re.sub(r"<[^>]+>", " ", t)
+    t = re.sub(r"[^a-z\s]", " ", t)
     return " ".join(w for w in t.split() if w not in ENGLISH_STOP_WORDS)
 
 
-# ---------------------------------------------------------------- Part A
 def choose(column, label, options, default, names=None):
-    """A select box that shows readable names but returns the dataset's value."""
     return column.selectbox(label, options, index=options.index(default),
                             format_func=(lambda v: names[v]) if names else str)
 
 
 def student_form():
-    """Collect the 33 raw columns of the Student Performance dataset."""
     yes_no = ["no", "yes"]
     scale = [1, 2, 3, 4, 5]
     edu = {0: "None", 1: "Primary (4th grade)", 2: "5th to 9th grade",
@@ -115,9 +108,6 @@ def student_form():
 
 def predict_grade(row):
     raw = pd.DataFrame([row])
-    # Same encoding as the notebook: one-hot, then the training columns in the
-    # training order. drop_first stays False because a single row has only one
-    # category per column; reindex removes the ones dropped during training.
     text_cols = [c for c, v in row.items() if isinstance(v, str)]
     encoded = pd.get_dummies(raw, columns=text_cols, dtype=float)
     encoded = encoded.reindex(columns=load_model("feature_names_part_a.pkl"), fill_value=0.0)
@@ -129,9 +119,7 @@ def predict_grade(row):
     ])
 
 
-# ---------------------------------------------------------------- Part B
 def predict_image(image, bundle):
-    # Same steps as training: RGB, resize, normalize, flatten, scaler, PCA
     pixels = cv2.resize(np.array(image), bundle["img_size"])
     pixels = pixels.astype("float32") / bundle["preprocessing"]["normalize_scale"]
     features = bundle["pca"].transform(bundle["scaler"].transform(pixels.reshape(1, -1)))
@@ -152,7 +140,6 @@ def predict_image(image, bundle):
     return pd.DataFrame(rows)
 
 
-# ---------------------------------------------------------------- Part C
 def predict_message(message, bundle):
     features = bundle["vectorizer"].transform([clean_text(message)])
     rows = []
@@ -164,7 +151,6 @@ def predict_message(message, bundle):
     return pd.DataFrame(rows), features.nnz
 
 
-# ---------------------------------------------------------------- Page
 st.set_page_config(page_title="Machine Learning Project", layout="wide")
 st.title("Machine Learning Project")
 tab_a, tab_b, tab_c = st.tabs(["Part A: Student grade", "Part B: Fruit image", "Part C: SMS spam"])
@@ -184,7 +170,6 @@ with tab_b:
         uploaded = st.file_uploader("Upload a fruit image", type=["jpg", "jpeg", "png"])
         if uploaded:
             picture = ImageOps.exif_transpose(Image.open(uploaded))
-            # Put transparent areas on white, like the training photos
             picture = picture.convert("RGBA")
             picture = Image.alpha_composite(Image.new("RGBA", picture.size, "white"), picture).convert("RGB")
             st.image(picture, width=200)
