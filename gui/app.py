@@ -113,7 +113,7 @@ def predict_grade(row):
     encoded = encoded.reindex(columns=load_model("feature_names_part_a.pkl"), fill_value=0.0)
     scaled = load_model("scaler_part_a.pkl").transform(encoded)
     return pd.DataFrame([
-        {"Model": name, "Predicted final grade (0 to 20)": f"{load_model(file).predict(scaled)[0]:.2f}"}
+        {"Model": name, "Predicted final grade (0 to 20)": f"{np.clip(load_model(file).predict(scaled)[0], 0, 20):.2f}"}
         for name, file in [("Linear Regression", "linear_regression.pkl"),
                            ("KNN Regressor", "knn_regressor.pkl")]
     ])

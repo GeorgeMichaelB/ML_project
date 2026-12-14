@@ -10,4 +10,4 @@ streamlit
 Pillow
 scipy
 notebook
-
+openpyxl

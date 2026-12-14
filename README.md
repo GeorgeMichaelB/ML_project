@@ -9,7 +9,7 @@ Three machine learning problems solved end to end (numerical regression, image c
 | C | Detect SMS spam | UCI SMS Spam Collection | Logistic Regression, Linear SVM, voting ensemble |
 | D | GUI | | Streamlit |
 | Bonus | Linear Regression from scratch (in the Part A notebook) | UCI Student Performance | NumPy gradient descent |
-| Bonus | Arabic SMS classification | Translated SMS subset | Logistic Regression, Linear SVM, voting ensemble |
+| Bonus | Arabic spam tweet classification | Arabic Spam and Ham Tweets | Logistic Regression, Linear SVM, voting ensemble |
 
 ## Setup
 
@@ -72,7 +72,7 @@ All datasets are included in the repository.
 | A | `part_a_numerical/data/` | 395 Mathematics + 649 Portuguese = 1,044 rows | [UCI Student Performance](https://archive.ics.uci.edu/dataset/320/student+performance) |
 | B | `part_b_images/data/` | 2,419 training + 810 test images, 100×100 | [Fruits-360](https://www.kaggle.com/datasets/moltean/fruits) |
 | C | `part_c_text/data/SMSSpamCollection` | 5,574 messages | [UCI SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection) |
-| Bonus | `bonus/data/arabic_sms_translated.csv` | 184 messages | Translated SMS subset |
+| Bonus | `bonus/data/Dataset of Arabic Spam and Ham Tweets.xlsx` | 13,240 tweets | [Kaddoura and Henno, Mendeley Data](https://data.mendeley.com/datasets/86x733xkb8), CC BY 4.0 |
 
 The Part B classes are Apple Red 1, Banana 1, Kiwi 1, Orange 1 and Strawberry 1.
 
@@ -121,9 +121,17 @@ Every tried setting of Logistic Regression reaches 100% validation accuracy, so 
 | Linear SVM | 98.20% | 0.9271 |
 | Hard-voting ensemble (LR + SVM + Naive Bayes) | 98.58% | 0.9412 |
 
-### Bonus: Arabic SMS
+### Bonus: Arabic spam tweets
 
-183 messages after removing one duplicate (128 / 27 / 28), 320 TF-IDF terms. All three models reach 96.43% on the 28 test messages (one error each). The set is small, so treat this as a demonstration.
+12,977 tweets after removing 260 duplicates and 3 that are empty after cleaning (the classes are imbalanced, about 85% ham to 15% spam). Stratified split: 9,083 train / 1,947 validation / 1,947 test. TF-IDF vocabulary of 22,035 terms.
+
+| Model (test set) | Accuracy | Macro F1 |
+| --- | ---: | ---: |
+| Logistic Regression (`C=1`, `class_weight='balanced'`) | 98.87% | 0.9772 |
+| Linear SVM (`C=10`) | 98.87% | 0.9771 |
+| Hard-voting ensemble (LR + SVM + Naive Bayes) | 98.77% | 0.9750 |
+
+All ham tweets come from four news accounts, so the models can partly separate the classes by writing style. Expect lower scores on tweets from ordinary users. The dataset contains explicit spam text.
 
 ## Project structure
 
@@ -138,7 +146,3 @@ ML_project/
 ├── requirements.txt
 └── README.md
 ```
-
-## AI tooling disclosure
-
-AI coding-assistant tools were used during development, including notebooks, the GUI and documentation.
